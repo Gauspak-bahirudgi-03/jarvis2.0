@@ -1,0 +1,1 @@
+ pyinstaller run.py --onefile --window  --add-data "www;www"  --add-data "myjarvisenv\Lib\site-packages\pvporcupine\resources;pvporcupine/resources" --add-data "myjarvisenv\Lib\site-packages\pvporcupine\lib;pvporcupine/lib" --icon=jarvis.ico  --name  Jarvis (Artificial Intelligence)

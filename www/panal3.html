@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JARVIS Left Panel</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+/* ================= PANEL ================= */
+.left-panel{
+  position:relative;
+  width:290px;
+  height:30vh;
+  margin-left:20px;
+  background:#000;
+  filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 32px #0004ff);
+}
+
+/* NEON BORDER */
+.left-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:3px;
+  background:linear-gradient(180deg,#002fff,#7f81ff,#0051ff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  clip-path: polygon(
+    0% 4%, 6% 0%, 94% 0%, 100% 6%,
+    100% 40%, 94% 44%, 94% 56%, 100% 60%,
+    100% 94%, 94% 100%, 6% 100%, 0% 94%,
+    0% 60%, 6% 56%, 6% 44%, 0% 40%
+  );
+}
+
+/* INNER CORE */
+.left-panel::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(160, 161, 255, 0.75);
+  clip-path: inherit;
+  box-shadow: inset 0 0 16px rgba(0, 60, 255, 0.6);
+}
+
+/* ================= HEADING ================= */
+.header{
+  position:absolute;
+  top:20px;
+  left:20px;
+  right:20px;
+  text-align:center;
+  color:#ffffff;
+  font-size:16px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+/* Header Line */
+.header::after{
+  content:"";
+  display:block;
+  margin:6px auto 0;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#0044ff,transparent);
+  box-shadow:0 0 10px #0059ff;
+}
+
+/* Tech Brackets */
+.bracket{
+  position:absolute;
+  top:50%;
+  width:14px;
+  height:14px;
+  border:2px solid #001aff;
+}
+
+.bracket.left{
+  left:0;
+  border-right:none;
+  border-top:none;
+  transform:translateY(-50%);
+}
+
+.bracket.right{
+  right:0;
+  border-left:none;
+  border-bottom:none;
+  transform:translateY(-50%);
+}
+
+/* ================= NOTCH ================= */
+.notch{
+  position:absolute;
+  left:100%;
+  width:8px;
+  height:80px;
+  background:#7f96ff;
+  box-shadow:0 0 16px #002fff;
+}
+.notch.top{ top:14%; }
+.notch.bottom{ bottom:14%; }
+
+/* ================= SCAN LINE ================= */
+.scan1{
+  position:absolute;
+  left:0;
+  top:-40%;
+  width:100%;
+  height:35%;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,170,255,0.18),
+    transparent
+  );
+  animation:scanMove 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes scanMove{
+  from{ top:-40%; }
+  to{ top:120%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="left-panel">
+
+  <!-- HEADER -->
+  <div class="header">
+    SYSTEM STATUS
+  
+  </div>
+
+  <div class="scan"></div>
+  <div class="notch top"></div>
+  <div class="notch bottom"></div>
+
+</div>
+
+</body>
+</html>

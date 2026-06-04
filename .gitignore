@@ -1,0 +1,8 @@
+myjarvisenv/
+build/
+dist/
+__pycache__/
+
+*.exe
+*.zip
+*.rar

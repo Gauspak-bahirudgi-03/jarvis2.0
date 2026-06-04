@@ -1,0 +1,1431 @@
+.boot{
+
+text-align:center;
+
+}
+
+.progress{
+
+width:600px;
+height:25px;
+
+background:#001f2f;
+
+border-radius:20px;
+
+margin-top:20px;
+
+overflow:hidden;
+
+}
+
+.bar{
+
+height:100%;
+width:0%;
+
+background:linear-gradient(
+  90deg, 
+  #63b8ff 0%,
+  #8f7dff 25%,
+  #ff67d8 40%,
+  #6ffff0 75%,
+  blue 100%
+);
+
+box-shadow:0 0 8px #69b8ff,
+0 0 16px #ff67d8;
+
+
+transition:width .3s;
+
+}
+
+#jarvis{
+
+display:none;
+font-family: 'Orbitron', sans-serif;
+font-size:35px;
+font-weight: 500;
+
+}
+
+
+
+body {
+  background: #000;
+  overflow: hidden;
+  overflow-x: hidden;
+  animation-name:  hackerBlink, hackerBlink; 
+  animation-duration: 1s, 2s; animation-timing-function: ease, ease; animation-delay:10s, 27s;
+  animation-fill-mode:none, none; animation-iteration-count:1,1;
+}
+
+
+.hacker_zoom{
+ opacity: 0; 
+ animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; 
+  animation-timing-function: ease, ease;
+  
+  animation-fill-mode: forwards, none;
+   animation-iteration-count: 1, 1;
+}
+
+
+ /* ===== NEON FRAME ===== */
+ .Main-container{
+ position: absolute;
+ height: 100%;
+ width: 100%;
+
+}
+
+    .Main-container::before {
+      content: "";
+      position: fixed;
+      inset: 1px;
+      clip-path: polygon(34px 0,
+          calc(100% - 34px) 0,
+          100% 34px,
+          100% calc(100% - 34px),
+          calc(100% - 34px) 100%,
+          34px 100%,
+          0 calc(100% - 34px),
+          0 34px);
+      border: 1px solid #3f52ff;
+      box-shadow:
+        0 0 25px #423fff,
+        0 0 70px rgba(63, 98, 255, 0.6);
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      position: fixed;
+      top: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 3px;
+      border-bottom: 3px solid #002fff;
+      box-shadow:
+        0 0 25px #423fff,
+        0 0 70px rgba(63, 98, 255, 0.6);
+          filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 15px #0004ff);
+ opacity: 0;
+      
+      /* Animation */
+      animation-name: zoomIn;
+      animation-duration: 1s;
+      animation-timing-function: ease;
+      animation-delay: 25s;
+      animation-fill-mode: forwards;
+      animation-iteration-count: 1 ;
+    }
+
+    .top-bar::after {
+      content: "";
+      position:fixed;
+      left: 49.5%;
+
+      transform: translateX(-50%);
+      bottom: -5px;
+      width: 325px;
+      height: 50px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      border-left: 3px solid #3f4cff;
+      border-right: 3px solid #3f42ff;
+      border-bottom: 5px solid #3f42ff;
+        filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 25px #0004ff);
+   opacity: 0;
+      
+      /* Animation */
+        /* Animation */
+      animation-name: zoomIn;
+      animation-duration: 1s;
+      animation-timing-function: ease;
+      animation-delay: 10s, 10s;
+      animation-fill-mode: forwards;
+      animation-iteration-count: 1 ;
+    }
+
+    /* ===== BOTTOM BAR ===== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 3px;
+      border-bottom: 3px solid #1608db;
+      box-shadow:
+        0 0 25px #2a26f7,
+        0 0 70px rgba(10, 16, 39, 0.6);
+          filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 32px #0004ff);
+
+    }
+
+    .bottom-bar::after {
+      content: "";
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -5px;
+      bottom: 5px;
+      width: 220px;
+      height: 5px;
+      border-left: 3px solid #3f4cff;
+      border-right: 3px solid #3f42ff;
+      border-top: 5px solid #3f42ff;
+        filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 32px #0004ff);
+    }
+
+    /* ===== SIDE ENERGY BARS ===== */
+    .side {
+      position: fixed;
+      width: 6px;
+      height: 50%;
+      background: linear-gradient(180deg, transparent, #4c3fff, transparent);
+      box-shadow: 0 0 20px #3f92ff;
+    }
+
+    .side.left {
+      left: 10px;
+      top: 140px;
+        filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 32px #0004ff);
+    }
+
+    .side.right {
+      right: 10px;
+      top: 140px;
+        filter:
+    drop-shadow(0 0 14px #0066ff)
+    drop-shadow(0 0 32px #0004ff);
+    }
+
+.starting_container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.Intro_wellcome {
+  font-family: 'Orbitron', Arial black;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #031c49 0%, #09090c 100%);
+  overflow: hidden;
+  justify-content: center;
+  background-size: cover;
+  color: rgb(5, 0, 0);
+}
+
+.Intro_wellcome_text {
+  font-size: 50px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 2px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 1px solid #0000e4;
+  width: 0;
+  animation: typing1 2.5s steps(25) forwards, blink 0.8s step-end;
+  color: #000000;
+      text-shadow:
+        0 0 1px #ffffff,
+        0 0 6px var(--glow),
+        0 0 16px var(--blue),
+        0 0 32px var(--blue);
+      filter: drop-shadow(0 0 8px var(--blue-dim));
+  user-select: none;
+}
+.Intro_wellcome_text::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      font-weight: 900;
+      color: rgb(14, 1, 1);
+      -webkit-text-stroke: 5px var(--blue);
+      filter: drop-shadow(0 0 10px var(--blue)) drop-shadow(0 0 15px var(--blue-soft));
+}
+
+.name {
+      font-weight: 900;
+      top: 1px;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      font-size: 35px;
+      text-align: center;
+      color: #0703fd;
+      text-shadow:
+        0 0 1px #ffffff,
+        0 0 6px var(--glow),
+        0 0 16px var(--blue),
+        0 0 32px var(--blue);
+      filter: drop-shadow(0 0 8px var(--blue-dim));
+     
+      
+      
+      animation-delay: 0s, 10s;
+      
+    }
+
+    .name::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--blue);
+      filter: drop-shadow(0 0 10px var(--blue)) drop-shadow(0 0 25px var(--blue-soft));
+      opacity: 0;
+      /* Animation */
+      animation-name: zoomIn, hackerBlink;
+      animation-duration: 0s, 1s;
+      animation-timing-function: ease, ease;
+      animation-delay: 0s, 10s;
+      animation-fill-mode: forwards, none;
+      animation-iteration-count: 1, 1;
+    }
+
+/* ==========================HUD STYLE=======================*/
+.svg-frame {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      transform-style: preserve-3d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: change-view 2s ease-in infinite;
+    }
+
+
+    .svg1 {
+      position: absolute;
+      transition: 0.5s;
+      transform-origin: center;
+      width: 450px;
+      height: 450px;
+      fill: none;
+      animation: change-view 5s ease-in-out infinite alternate;
+        filter:
+    drop-shadow(0 0 14px #0b259b)
+    drop-shadow(0 0 32px #0407ac);
+    }
+
+    #big-centro,
+    #outter1,
+    #solo-lines,
+    #center,
+    #outter-center,
+    #bottom-dots,
+    #center-lines,
+    #squares,
+    #top-dots {
+      transform-origin: center;
+      animation: rotate 4s ease-in-out infinite alternate;
+    }
+
+    #big-centro {
+      animation-delay: -1.5s;
+    }
+
+    #outter1 {
+      animation-delay: -1.2s;
+    }
+
+    #center {
+      animation-delay: -2.2s;
+    }
+
+    #bottom-dots,
+    #top-dots {
+      animation-duration: 7s;
+    }
+
+    #center-lines,
+    #outter-center {
+      animation-duration: 6s;
+      animation-delay: -3s;
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .center-dot {
+      color: #04084163;
+        filter:
+    drop-shadow(0 0 7px #0026ff)
+    drop-shadow(0 0 10px #0004ff);
+    }
+
+
+
+/* ============Input Filed Start*/
+
+#TextInput {
+  
+  background-color: #181818a8;
+  border-color: #0004ff;
+  box-shadow: 0 0 20px rgb(25, 0, 255),
+    inset 0 0 5px rgb(25, 0, 255);
+  border-radius: 8px;
+  color: white;
+  padding: 5px 0px 5px 30px;
+  margin: 0px 20%;
+}
+
+.input-field {
+  background-color: transparent;
+  border: none;
+  width: 95%;
+  outline: none;
+  color: white;
+  
+  font-family: 'Orbitron', sans-serif;
+}
+
+
+.glow-on-hover {
+  width: 35px;
+  height: 35px;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  border: 1px solid rgba(0, 4, 255, 0.6);
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 10px;
+  padding: 0px;
+  margin-left: 10px;
+}
+
+.glow-on-hover:before {
+  content: '';
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 400%;
+  z-index: -1;
+  filter: blur(5px);
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  animation: glowing 20s linear infinite;
+  opacity: 0;
+  transition: opacity .3s ease-in-out;
+  border-radius: 10px;
+}
+
+.glow-on-hover:active {
+  color: #181818a8
+}
+
+.glow-on-hover:active:after {
+  background: transparent;
+}
+
+.glow-on-hover:hover:before {
+  opacity: 1;
+}
+
+.glow-on-hover:after {
+  z-index: -1;
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+}
+
+.scan{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:45%;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(17, 0, 255, 0.18),
+    transparent
+  );
+  animation:scanMove 3s linear infinite;
+  pointer-events:none;
+}
+@keyframes scanMove{
+  from{ top:-0%; }
+  to{ top:120%; }
+}
+
+/*========================= left panels ==================================*/
+.left-panels{
+  position:absolute;
+  align-items: center;
+
+  width:275px;
+  left: 20px;
+  padding-bottom: 20px;
+  padding-top: 20px;
+  margin-left:20px;
+  background:#000;
+  filter:
+    drop-shadow(0 0 1px #1100ff)
+    drop-shadow(0 0 2px #0004ff);
+    opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:3s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+
+
+/* NEON BORDER */
+.left-panels::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:3px;
+  background:linear-gradient(180deg,#002fff,#7f81ff,#0051ff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  clip-path: polygon(
+    0% 4%, 6% 0%, 94% 0%, 100% 6%,
+    100% 40%, 94% 44%, 94% 56%, 100% 60%,
+    100% 94%, 94% 100%, 6% 100%, 0% 94%,
+    0% 60%, 6% 56%, 6% 44%, 0% 40%
+  );
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:3s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+/* INNER CORE */
+.left-panels::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(160, 161, 255, 0.75);
+  clip-path: inherit;
+  box-shadow: inset 0 0 16px rgba(0, 60, 255, 0.6);
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:3s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+.notch-left{
+  position:absolute;
+  right:100%;
+  width:8px;
+  height:80px;
+  background:#8296f0;
+  box-shadow:0 0 16px #021775;
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:4.5s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+
+.right-panels{
+  position:absolute;
+  align-items: center;
+
+  width:275px;
+  right: 20px;
+  padding-bottom: 20px;
+  padding-top: 20px;
+  margin-right:20px;
+  background:#000;
+  filter:
+    drop-shadow(0 0 1px #0066ff)
+    drop-shadow(0 0 2px #0004ff);
+    opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:4s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+
+}
+
+
+
+/* NEON BORDER */
+.right-panels::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:3px;
+  background:linear-gradient(180deg,#002fff,#7f81ff,#0051ff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  clip-path: polygon(
+    0% 4%, 6% 0%, 94% 0%, 100% 6%,
+    100% 40%, 94% 44%, 94% 56%, 100% 60%,
+    100% 94%, 94% 100%, 6% 100%, 0% 94%,
+    0% 60%, 6% 56%, 6% 44%, 0% 40%
+  );
+opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:4s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+/* INNER CORE */
+.right-panels::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(160, 161, 255, 0.75);
+  clip-path: inherit;
+  box-shadow: inset 0 0 16px rgba(0, 60, 255, 0.6);
+opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:4s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+
+.notch-right{
+  position:absolute;
+  left:100%;
+  width:8px;
+  height:80px;
+  background:#8296f0;
+  box-shadow:0 0 16px #021775;
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:3.5s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+.notch-left.top{ top:14%; }
+.notch-left.bottom{ bottom:14%; }
+.notch-right.top{ top:14%; }
+.notch-right.bottom{ bottom:14%; }
+
+
+.responce_container{
+  align-items: center;
+  justify-items: center;
+  width: 100%; 
+ 
+}
+
+.responce_container p{
+  background-color: #030b18;
+  padding-top: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 1rem;
+  box-shadow:0 0 16px #16d2eb;
+  border-radius: 10px;
+   filter:
+    drop-shadow(0 0 1px #0066ff)
+    drop-shadow(0 0 2px #0004ff);
+ 
+}
+
+.responce_container p::-webkit-scrollbar{
+  width: 6px;
+}
+
+.responce_container p::-webkit-scrollbar-track{
+  background: #020912;
+}
+
+.responce_container p::-webkit-scrollbar-thumb{
+  background:#060666;
+  border-radius: 10px;
+  box-shadow: 0 0 8px #0059ff;
+}
+
+
+/* ================= HEADING ================= */
+.header{
+  position:absolute;
+  top:20px;
+  left:20px;
+  right:20px;
+  color:#ffffff;
+  text-shadow: 0 0 15px rgba(52, 55, 250, 0.89);
+  font-size:18px;
+  font-weight: 900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:4.5s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+/* Header Line */
+.header::after{
+  content:"";
+  display:block;
+  margin:3px auto 0;
+  width:70%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#0044ff,transparent);
+  box-shadow:0 0 10px #0059ff;
+}
+
+.left-panel-1{
+  width: 90%;
+  padding-left: 20px;
+  padding-top: 25px;
+    align-items: center;
+      justify-items: center;
+      opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:5s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+      
+  
+}
+
+/* ===== GAUGE ===== */
+   .gauge {
+      position: relative;
+      gap: 10px;
+      user-select: none;
+      height: 100px;
+      margin: 5px auto;
+    }
+
+    .gauge svg {
+      transform: rotate(-90deg);
+
+    }
+
+    .gauge circle {
+      fill: none;
+      stroke-width: 7.5;
+      stroke-linecap: round;
+    }
+
+    .gauge .bg {
+      stroke: transparent;
+      
+    }
+
+    .gauge .progress {
+      stroke: url(#gradient);
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .gauge-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #fff;
+      font-weight: 900;
+      user-select: none;
+    }
+
+    .cpu-info{
+     font-family: monospace;
+      color: #00f;
+      text-shadow: 0 0 8px rgb(49, 49, 156);
+      white-space: pre-line;
+      /* allows \n for new lines */
+      overflow: hidden;
+      font-size: 10px;
+      font-weight: 900;
+      max-width: 135px;
+
+
+      border-right: 1px solid #00f;
+      /* glowing cursor effect */
+      opacity: 0;
+      /* hidden initially */}
+
+
+.left-panel-2{
+  width: 90%;
+  padding-left: 20px;
+  padding-top: 30px;
+  align-items: center;
+      justify-items: center;
+      opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:6s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+.Net {
+      font-size: 20px;
+      padding: 10px;
+      
+      user-select: none;
+      border-radius: 10px;
+      
+    }
+
+    .Online {
+      color: rgb(6, 114, 255);
+      animation-delay: 4s;
+      user-select: none;
+    }
+
+    .Offline {
+      color:#3f42ff;
+      animation-delay: 4s;
+      padding-top: 15px;
+      font-weight: 600;
+      user-select: none;
+    }
+  .netlabel{
+   color: #0051ff; 
+   font-size: 11px;
+  }
+
+
+
+.left-panel-3{
+  width: 90%;
+  padding-left: 20px;
+  padding-top: 30px;
+    align-items: center;
+      justify-items: center;
+}
+.battery_load {
+      padding-top: 10px;
+      color: #0051ff;
+      font-weight: 900;
+    }
+
+
+    .hud-container {
+      position: absolute;
+      top: 625px;
+      /* Adjust distance from bottom */
+      left: 50px;
+      /* Adjust distance from left */
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 255px;
+      border-left: 2px solid blue;
+
+      border-right: 2px solid blue;
+      border-radius: 3px solid blue;
+      opacity: 0;
+
+      animation-name: zoomIn, hackerBlink;
+      animation-duration: 1s, 1s;
+      animation-timing-function: ease, ease;
+      animation-delay: 11s, 10s;
+      animation-fill-mode: forwards, none;
+      animation-iteration-count: 1, 1;
+    }
+
+
+
+    /* Glowing horizontal line */
+    .hud-line {
+      position: relative;
+      width: 250px;
+      height: 4px;
+      background: linear-gradient(to right,
+          rgba(0, 255, 255, 0.1),
+          rgba(47, 0, 255, 0.5),
+          #0004ff,
+          rgba(47, 0, 255, 0.5),
+          rgba(0, 255, 255, 0.1));
+      border-radius: 4px;
+      box-shadow:
+        0 0 12px #0004ff,
+        0 0 25px rgba(0, 60, 255, 0.6),
+        0 0 60px rgba(4, 0, 255, 0.3);
+      overflow: hidden;
+    }
+
+    /* Moving internal glow beam */
+    .hud-line::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 25%;
+      height: 100%;
+      background: linear-gradient(to right,
+          transparent,
+          rgba(255, 255, 255, 0.8),
+          transparent);
+      filter: blur(4px);
+      animation: beam 3s linear infinite;
+    }
+
+    @keyframes beam {
+      0% {
+        left: -30%;
+        opacity: 0.2;
+      }
+
+      50% {
+        left: 100%;
+        opacity: 1;
+      }
+
+      100% {
+        left: -30%;
+        opacity: 0.2;
+      }
+    }
+
+    /* Soft glow reflection under each line */
+    .hud-line::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: radial-gradient(circle at center,
+          rgba(0, 4, 255, 0.4) 0%,
+          transparent 80%);
+      filter: blur(6px);
+      opacity: 0.3;
+    }
+
+    /* Moving glowing dot */
+    .moving-dot {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px;
+      height: 12px;
+      background: #00ffff;
+      border-radius: 50%;
+      box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px rgba(0, 255, 255, 0.8),
+        0 0 40px rgba(0, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      animation: moveDot 3s linear infinite;
+    }
+
+    /* Keyframes for dot movement */
+    @keyframes moveDot {
+      0% {
+        left: 0%;
+        opacity: 0.6;
+      }
+
+      50% {
+        left: 100%;
+        opacity: 1;
+      }
+
+      100% {
+        left: 0%;
+        opacity: 0.6;
+      }
+    }
+
+    /* Slight variation for realism */
+    .hud-line:nth-child(2)::before,
+    .hud-line:nth-child(2) .moving-dot {
+      animation-delay: 1s;
+    }
+
+    .hud-line:nth-child(3)::before,
+    .hud-line:nth-child(3) .moving-dot {
+      animation-delay: 2s;
+    }
+
+
+
+
+.right-panel-1{
+  width: 100%;
+  padding-left: 5px;
+  padding-top: 10px;
+   opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:8.3s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+
+}
+
+#task-panel {
+      
+      
+      font-size: 0.9rem;
+      overflow-y: auto;
+      padding: 0.5rem 0.9rem;
+      user-select: none;
+      padding-top: 2rem;
+      opacity: 0;
+
+      /* Animation */
+      animation-name: zoomIn, hackerBlink;
+      animation-duration: 1s, 1s;
+      animation-timing-function: ease, ease;
+      animation-delay: 7s, 10s;
+      animation-fill-mode: forwards, none;
+      animation-iteration-count: 1, 1;
+    }
+
+ 
+
+    .task {
+      
+      padding-top: 1rem;
+      border-bottom: 1px solid rgb(0, 25, 136);
+    }
+
+    .task .task-title {
+      color: blue;
+      font-weight: 600;
+      user-select: text;
+    }
+
+    .task .task-status {
+      font-size: 1rem;
+      color: blue;
+      opacity: 0.6;
+      font-style: italic;
+      margin-top: 2px;
+      user-select: text;
+    }
+
+
+    .corner-hud {
+      position: absolute;
+      
+      border: 1px solid rgb(4, 9, 37);
+      border-radius: 50%;
+      backdrop-filter: blur(6px);
+      background: rgba(0, 38, 255, 0.04);
+      color: blue;
+      box-shadow: url(#gradient) inset;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+
+      /* Animation */
+      animation-name: zoomIn, hackerBlink;
+      animation-duration: 1s, 1s;
+      animation-timing-function: ease, ease;
+      animation-delay: 0s, 10s;
+      animation-fill-mode: forwards, none;
+      animation-iteration-count: 1, 1;
+    }
+
+    .corner-hud small {
+      position: absolute;
+      color:url(#gradient);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      top: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      user-select: none;
+    }
+
+
+
+    /* Top right corner circle */
+    #corner-top-right {
+      top:1rem;
+      right: 1rem;
+      width: 100px;
+      height: 100px;
+
+
+
+    }
+       .clock-hand {
+      transform-origin: 50px 50px;
+      animation: spinClock 2s linear infinite;
+    }
+
+    .clock-hand1 {
+      transform-origin: 50px 50px;
+      animation: spinClock 1s linear infinite;
+    }
+
+.right-panel-2{
+   width: 90%;
+  padding-left: 20px;
+  padding-top: 30px;
+  align-items: center;
+  justify-content: center;
+  opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:9s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+.commands h6{
+  color:#3340fc;
+  font-weight: 600;
+  font-size: 0.6rem;
+}
+.commands h5{
+  color:#3340fc;
+  font-weight: 900;
+  font-size: 0.7rem;
+}
+
+.time-strip{
+    border:1px solid rgba(18, 78, 243, 0.35);
+    padding:16px 22px;
+    font-size:30px;
+    color: #0011ff;
+    font-weight: 600;
+    letter-spacing:3px;
+    background:linear-gradient(
+        to right,
+        rgba(27, 72, 170, 0.08),
+        transparent
+    );
+     opacity: 0; animation-name: zoomIn, hackerBlink; 
+  animation-duration: 1s, 1s; animation-timing-function: ease, ease; animation-delay:7.6s, 10s;
+  animation-fill-mode: forwards, none; animation-iteration-count: 1, 1;
+}
+
+.date-orbit{
+    position:absolute;
+    width:175px;
+    height:175px;
+    top: 25px;
+    right: 25%;
+}
+
+/* ROTATING RINGS */
+.date-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    animation:spin linear infinite;
+}
+
+.date-ring.outer{
+    border:2px dashed rgba(120, 140, 255, 0.3);
+    animation-duration:34s;
+}
+
+.date-ring.mid{
+    inset:22px;
+    border-top:4px solid rgba(60, 79, 250, 0.45);
+    border-left:3px solid rgba(122, 120, 255, 0.15);
+    animation-duration:22s;
+    animation-direction:reverse;
+}
+
+/* DATE PROGRESS ARC */
+.date-progress{
+    position:absolute;
+    inset:38px;
+    border-radius:50%;
+    background:
+      conic-gradient(
+        #1d31e2 0deg var(--deg),
+        rgba(120,255,255,.08) var(--deg) 360deg
+      );
+    mask:radial-gradient(circle, transparent 58%, black 60%);
+    animation:spin 40s linear infinite;
+}
+
+/* DATE CENTER */
+.date-center{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.date-center .month{
+    font-size:10px;
+    opacity:.6;
+    letter-spacing:1.5px;
+}
+.date-center .day{
+    font-size:45px;
+    line-height:1;
+}
+
+
+/* ===== ANIMATION ===== */
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit-core{
+    position:absolute;
+    width:150px;
+    height:150px;
+    left: 25%;
+    top: 50px;
+}
+
+/* ORBITS */
+.orbit{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    animation:spin linear infinite;
+}
+
+.orbit.outer{
+    border:2px dashed rgba(120, 145, 255, 0.35);
+    animation-duration:30s;
+}
+.orbit.mid{
+    inset:18px;
+    border:3px solid rgba(129, 120, 255, 0.25);
+    animation-duration:20s;
+    animation-direction:reverse;
+}
+.orbit.inner{
+    inset:36px;
+    border-top:4px solid #6f79ff;
+    animation-duration:12s;
+}
+
+/* CENTER */
+.core{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.core .value{
+    font-size:24px;
+}
+.core .label{
+    font-size:7px;
+    opacity:.6;
+    letter-spacing:2px;
+}
+
+.card1 {
+  
+  border-radius: 25px;
+  background: rgba(15,15,35,0.6);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 40px rgba(0,150,255,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+  position: absolute;
+  overflow: hidden;
+  
+}
+
+.update-time {
+  font-size: 0.9rem;
+  align-self: flex-start;
+  opacity: 0.7;
+}
+
+
+
+canvas {
+  margin-top: 10px;
+}
+
+.conversion {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.conversion h1 {
+  font-size: 1rem;
+  margin: 0;
+  color: #0077ff;
+  text-shadow: 0 0 15px #001aff;
+ 
+}
+
+
+
+.conversion p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+/* ------------------ Input fields-------------------*/
+
+
+
+
+/* Chat Box Start */
+
+.chat-canvas {
+  background-color: #191919
+}
+
+.receiver_message {
+  padding: 8px;
+  border: 2px solid rgb(4, 0, 255);
+  border-radius: 0px 15px 15px 20px;
+  width: auto;
+  color: white;
+  background-color: #0dcaf014;
+}
+
+.sender_message {
+  padding: 8px;
+  border: 1px solid #0045ff;
+  border-radius: 15px 15px 0px 20px;
+  width: auto;
+  color: white;
+  background-color: #0045ff;
+}
+
+.width-size {
+  max-width: 80%;
+  width: auto;
+}
+
+.offcanvas-header .btn-close {
+  color: #00ffd5;
+}
+
+.glass-effect {
+  background: rgba(0, 0, 0, 0.205);
+  border: #002bff 1px;
+  box-shadow: 0 0 20px rgb(25, 0, 255),
+    inset 0 0 0px rgb(25, 0, 255);
+}
+
+.glass-effect p {
+  color: white;
+}
+
+@supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
+  .glass-effect {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active {
+  background-color: #002bff;
+  color: white;
+  border: none;
+  box-shadow: 0 0 20px rgb(25, 0, 255),
+    inset 0 0 0px rgb(25, 0, 255);
+}
+
+.nav-tabs {
+  border-bottom: none
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.295);
+}
+
+.glassy-form {
+
+  color: white;
+  background-color: #ffffff1a;
+  border: 1px solid rgba(255, 255, 255, 0.295);
+
+}
+
+.glassy-form:focus {
+  color: white;
+  background-color: #1a1a1aba;
+  border: 1px solid rgba(255, 255, 255, 0.295);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show>.nav-link {
+  background-color: transparent;
+}
+
+.btn-glow {
+  background-color: rgb(0, 255, 55);
+  width: 20%;
+  color: white;
+  border: none;
+  box-shadow: 0 0 20px rgb(0, 255, 55),
+    inset 0 0 0px rgb(25, 255, 55);
+}
+
+.btn-glow:hover {
+  background-color: rgb(0, 190, 41);
+  color: wheat;
+}
+
+.btn-glow:focus {
+  color: white;
+  background-color: rgb(0, 255, 55);
+  box-shadow: 0 0 30px rgb(0, 255, 55),
+    inset 0 0 0px rgb(25, 255, 55);
+}
+
+.btn-glow-red {
+  background-color: rgb(255, 0, 0);
+  color: white;
+  border: none;
+  box-shadow: 0 0 20px rgb(255, 0, 0),
+    inset 0 0 0px rgb(255, 0, 0), ;
+}
+
+.btn-glow-red:hover {
+  color: wheat;
+  background-color: rgb(212, 0, 0)
+}
+
+.btn-glow-red:focus {
+  color: white;
+  background-color: rgb(255, 0, 0);
+  box-shadow: 0 0 30px rgb(255, 0, 0),
+    inset 0 0 0px rgb(255, 0, 0);
+}
+
+/* Glass Effect Modal */
+
+.toast-container {
+  z-index: 9999;
+}
+
+
+
+
+
+.container1 {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
